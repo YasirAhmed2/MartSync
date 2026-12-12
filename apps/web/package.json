@@ -1,0 +1,27 @@
+{
+  "name": "@martsync/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../scripts/run-bin.mjs vite",
+    "build": "node ../../scripts/run-bin.mjs typescript tsc --noEmit && node ../../scripts/run-bin.mjs vite build",
+    "preview": "node ../../scripts/run-bin.mjs vite preview",
+    "typecheck": "node ../../scripts/run-bin.mjs typescript tsc --noEmit"
+  },
+  "dependencies": {
+    "@martsync/shared": "*",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "martsync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Centralized Multi-Branch Inventory, Sales and Stock-Transfer Management System",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/run-bin.mjs concurrently -n api,web -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm --workspace=@martsync/api run dev",
+    "dev:web": "npm --workspace=@martsync/web run dev",
+    "build": "npm --workspace=@martsync/shared run build && npm --workspace=@martsync/api run build && npm --workspace=@martsync/web run build",
+    "typecheck": "npm --workspace=@martsync/shared run build && npm --workspace=@martsync/api run typecheck && npm --workspace=@martsync/web run typecheck",
+    "lint": "node scripts/run-bin.mjs eslint .",
+    "format": "node scripts/run-bin.mjs prettier --write .",
+    "format:check": "node scripts/run-bin.mjs prettier --check .",
+    "test": "npm --workspace=@martsync/api run test",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}
